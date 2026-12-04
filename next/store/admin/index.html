@@ -169,8 +169,8 @@ header .menu{display:none}
 dialog#buy-dialog{border:1px solid rgba(255,162,0,.28);border-radius:24px;background:linear-gradient(160deg,#262522 0%,#161615 60%,#101010 100%);color:var(--ink);padding:28px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(255,162,0,.14);max-height:calc(100vh - 32px);overflow:auto}
 #buy-dialog::backdrop{background:rgba(6,6,5,.72);backdrop-filter:blur(6px)}
 #buy-dialog h2{margin:0 0 4px;font-size:26px}
-#buy-dialog .close-dialog{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#buy-dialog .close-dialog:hover{border-color:var(--orange);box-shadow:0 0 16px rgba(255,162,0,.3)}
+#buy-dialog .close-dialog{padding:0;float:none;min-width:0;min-height:0;position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#buy-dialog .close-dialog svg{display:block;width:16px;height:16px}#buy-dialog .close-dialog:hover{border-color:var(--orange);box-shadow:0 0 16px rgba(255,162,0,.3)}
 #buy-dialog h2:focus{outline:0}#buy-dialog input{width:100%;min-height:50px;padding:12px 14px;font-size:16px;color:var(--ink);border-radius:12px;background:#121211;border:1px solid #3d3b36;transition:border-color .2s ease,box-shadow .2s ease}
 #buy-dialog input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,162,0,.18);outline:0}
 .terms{border-radius:14px;background:rgba(255,255,255,.03)}
