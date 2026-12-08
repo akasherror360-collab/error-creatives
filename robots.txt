@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /next/store/admin/
+Disallow: /next/store/dashboard/
+Disallow: /next/store/thanks/
+Disallow: /next/store/download/
+Disallow: /next/store/product/
+
+Sitemap: https://errorcreatives.errorstudio.in/sitemap.xml
