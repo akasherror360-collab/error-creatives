@@ -87,12 +87,9 @@ def list_folder(folder_id):
 
 
 def signature(files):
-    rows = sorted(f["name"] + "\t" + f["id"] for f in files)
-    by_key = {f["name"] + "\t" + f["id"]: f for f in files}
-    lines = []
-    for k in rows:
-        f = by_key[k]
-        lines.append("%s:%s:%s" % (f["id"], f.get("size", "0"), f.get("modifiedTime", "")))
+    """Must match the worker: id:size:modifiedTime for each file, sorted by id."""
+    rows = sorted(files, key=lambda f: f["id"])
+    lines = ["%s:%s:%s" % (f["id"], int(f.get("size") or 0), f.get("modifiedTime") or "") for f in rows]
     return hashlib.sha256("\n".join(lines).encode()).hexdigest()
 
 
