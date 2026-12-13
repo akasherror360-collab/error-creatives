@@ -23,7 +23,7 @@ import urllib.request
 
 API = os.environ.get("DRIVE_API_BASE", "https://www.googleapis.com/drive/v3")
 UPLOAD = os.environ.get("DRIVE_UPLOAD_BASE", "https://www.googleapis.com/upload/drive/v3")
-PRODUCTS = os.environ.get("PRODUCTS_API", "https://psd-store.akasherror360.workers.dev/api/psds")
+STORE_FOLDER = os.environ.get("STORE_FOLDER_ID", "1z3mI8_FaXuPD4HYlQXrY9dXQDhVXfuuH")
 ZIPS_FOLDER = os.environ.get("ZIPS_FOLDER_ID", "1PkkcWUqbzGGxmecGMOAUtSLRWMjx0vYJ")
 ONLY = (os.environ.get("PACK") or "all").strip()
 DRY = os.environ.get("DRY_RUN") == "1"
@@ -151,11 +151,11 @@ def main():
     global TOKEN
     TOKEN = token()
     print("zips folder:", ZIPS_FOLDER, "| mode:", ONLY, "| dry run:", DRY, flush=True)
-    products, _ = req(PRODUCTS)
-    if isinstance(products, dict):
-        products = products.get("psds", [])
+    products = [{"id": f["id"], "title": f["name"]}
+                for f in list_folder(STORE_FOLDER)
+                if f.get("mimeType") == "application/vnd.google-apps.folder"]
     todo = [p for p in products if ONLY in ("all", "", p["id"])]
-    print("products: %d, selected: %d" % (len(products), len(todo)), flush=True)
+    print("packs in the store folder: %d, selected: %d" % (len(products), len(todo)), flush=True)
 
     work = tempfile.mkdtemp(prefix="packzips-", dir=os.environ.get("RUNNER_TEMP") or None)
     results = []
