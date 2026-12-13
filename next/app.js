@@ -118,3 +118,51 @@ var c=cards.filter(function(x){return re.test((x.querySelector('.work-cat-title2
 var tab=document.getElementById(c.closest('#panel-videos')?'tab-videos':'tab-photos');if(tab)tab.click();
 setTimeout(function(){var cv=c.querySelector('.work-cat-cover');if(cv&&!c.classList.contains('is-soon'))cv.click();},60);
 })();
+
+/* Checkout coupon code. Does nothing on pages without the store buy dialog. */
+(function(){
+  var dlg=document.getElementById("buy-dialog"); if(!dlg) return;
+  var form=document.getElementById("buy-form"), go=document.getElementById("buy-go");
+  if(!form||!go) return;
+  var API="https://psd-store.akasherror360.workers.dev", CP={code:"",total:null,list:0}, CAT=null;
+  var wrap=document.createElement("div");
+  wrap.innerHTML='<label>Coupon code (optional)<span style="display:flex;gap:8px;align-items:stretch"><input name="code" id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. INSTA10" style="flex:1;text-transform:uppercase"><button type="button" id="cp-apply" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--ink);border-radius:12px;padding:0 16px;font-size:13px;cursor:pointer;white-space:nowrap">Apply</button></span></label><p id="cp-msg" role="status" style="margin:0;color:var(--muted);font-size:13px"></p>';
+  var terms=form.querySelector(".terms");
+  if(terms&&terms.parentNode===form) form.insertBefore(wrap,terms); else form.insertBefore(wrap,form.querySelector("#buy-msg"));
+  var inp=document.getElementById("cp-code"), btn=document.getElementById("cp-apply"), note=document.getElementById("cp-msg");
+  function catalog(){ if(CAT) return Promise.resolve(CAT); return fetch(API+"/api/psds").then(function(r){return r.json()}).then(function(l){CAT=l||[];return CAT}); }
+  function curId(){ var t=(document.getElementById("buy-title")||{}).textContent||""; return catalog().then(function(l){ var p=null; for(var i=0;i<l.length;i++) if(l[i].title===t) p=l[i]; return p?p.id:null }); }
+  function reset(){ CP={code:"",total:null,list:0}; if(inp) inp.value=""; if(note){note.textContent="";note.style.color="var(--muted)"} if(btn){btn.textContent="Apply";btn.disabled=false} }
+  btn.addEventListener("click",function(){
+    var code=String(inp.value||"").trim().toUpperCase();
+    if(!code){ note.style.color="#ffb4b6"; note.textContent="Type a code first."; return }
+    btn.disabled=true; btn.textContent="Checking";
+    curId().then(function(id){
+      if(!id) throw {error:"Could not read this product. Reload the page and try again."};
+      return fetch(API+"/api/coupon",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({psd:id,code:code})}).then(function(r){return r.json().then(function(j){ if(!r.ok) throw j; return j })});
+    }).then(function(j){
+      CP={code:j.code,total:j.total,list:j.list};
+      note.style.color="var(--ink)"; note.textContent="\u20B9 "+j.list+" \u2212 \u20B9 "+j.discount+" off with "+j.code+" = \u20B9 "+j.total+" to pay.";
+      go.textContent="Pay \u20B9 "+j.total; btn.textContent="Applied"; btn.disabled=false;
+    }).catch(function(e){
+      CP={code:"",total:null,list:0};
+      note.style.color="#ffb4b6"; note.textContent=(e&&e.error)||"Could not check that code. Please try again.";
+      btn.textContent="Apply"; btn.disabled=false;
+    });
+  });
+  new MutationObserver(function(){
+    if(dlg.open){ reset(); var sub=(document.getElementById("buy-sub")||{}).textContent||""; wrap.hidden=/^Free PSD/i.test(sub); }
+    else { reset(); }
+  }).observe(dlg,{attributes:true,attributeFilter:["open"]});
+  var of=window.fetch;
+  window.fetch=function(u,o){
+    try{
+      var url=(typeof u==="string")?u:(u&&u.url)||"";
+      if(CP.code&&o&&o.method==="POST"&&typeof o.body==="string"&&url.indexOf("/api/order")>=0){
+        var b=JSON.parse(o.body);
+        if(b&&b.psd&&!b.code){ b.code=CP.code; o=Object.assign({},o,{body:JSON.stringify(b)}); }
+      }
+    }catch(e){}
+    return arguments.length>1?of.call(window,u,o):of.call(window,u);
+  };
+})();
