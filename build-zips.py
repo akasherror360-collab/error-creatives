@@ -113,7 +113,8 @@ def download(file_id, dest):
 def resumable(meta, size, file_id=None, ctype="application/zip"):
     url = "%s/files%s?uploadType=resumable&fields=id,name,size,appProperties&supportsAllDrives=true" % (
         UPLOAD, "/" + file_id if file_id else "")
-    _, headers = req(url, method="POST", body=meta, headers={
+    # POST creates a new file; PATCH replaces the media of an existing one.
+    _, headers = req(url, method="PATCH" if file_id else "POST", body=meta, headers={
         "X-Upload-Content-Type": ctype,
         "X-Upload-Content-Length": str(size),
     })
