@@ -29,6 +29,7 @@ jobs:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_EMAIL }}
           token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive
       - name: Build zips
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
