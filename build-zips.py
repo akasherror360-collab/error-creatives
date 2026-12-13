@@ -15,6 +15,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 import sys
 import tempfile
 import urllib.error
@@ -27,7 +28,7 @@ STORE_FOLDER = os.environ.get("STORE_FOLDER_ID", "1z3mI8_FaXuPD4HYlQXrY9dXQDhVXf
 ZIPS_FOLDER = os.environ.get("ZIPS_FOLDER_ID", "1PkkcWUqbzGGxmecGMOAUtSLRWMjx0vYJ")
 ONLY = (os.environ.get("PACK") or "all").strip()
 DRY = os.environ.get("DRY_RUN") == "1"
-CHUNK = int(os.environ.get("UPLOAD_CHUNK") or 32 * 1024 * 1024)
+CHUNK = int(os.environ.get("UPLOAD_CHUNK") or 16 * 1024 * 1024)
 MIN_FILES = 2  # a one-file pack needs no zip
 
 
@@ -125,30 +126,61 @@ def resumable(meta, size, file_id=None, ctype="application/zip"):
 
 
 def put_file(session, path, ctype="application/zip"):
+    """Upload in chunks, retrying a chunk and resuming from whatever Google already has."""
     size = os.path.getsize(path)
     sent = 0
     with open(path, "rb") as fh:
         while sent < size:
+            fh.seek(sent)
             blob = fh.read(CHUNK)
             if not blob:
                 break
             end = sent + len(blob) - 1
-            h = {
-                "Content-Length": str(len(blob)),
-                "Content-Range": "bytes %d-%d/%d" % (sent, end, size),
-                "Content-Type": ctype,
-            }
-            r = urllib.request.Request(session, data=blob, headers=h, method="PUT")
-            try:
-                with urllib.request.urlopen(r, timeout=600) as resp:
-                    resp.read()
-            except urllib.error.HTTPError as e:
-                # 308 is the normal "keep going" answer when the final chunk is not reached
-                if e.code != 308:
-                    raise SystemExit("upload chunk at %d failed: %s %s" % (
-                        sent, e.code, e.read().decode("utf-8", "replace")[:400]))
-            sent = end + 1
-            print("   uploaded %d/%d MB" % (sent // 1048576, size // 1048576), flush=True)
+            ok = False
+            for attempt in range(6):
+                h = {"Content-Length": str(len(blob)),
+                     "Content-Range": "bytes %d-%d/%d" % (sent, end, size),
+                     "Content-Type": ctype}
+                r = urllib.request.Request(session, data=blob, headers=h, method="PUT")
+                try:
+                    with urllib.request.urlopen(r, timeout=900) as resp:
+                        resp.read()
+                    sent = end + 1
+                    ok = True
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code == 308:          # chunk accepted, more expected
+                        sent = end + 1
+                        ok = True
+                        break
+                    if e.code < 500:
+                        raise SystemExit("upload rejected at %d: %s %s" % (sent, e.code, e.read().decode("utf-8", "replace")[:300]))
+                    wait = 3 * (attempt + 1)
+                    print("   chunk error %s at %d MB, retrying in %ss" % (e.code, sent // 1048576, wait), flush=True)
+                    time.sleep(wait)
+                except Exception as ex:
+                    wait = 3 * (attempt + 1)
+                    print("   connection problem at %d MB (%s), retrying in %ss" % (sent // 1048576, type(ex).__name__, wait), flush=True)
+                    time.sleep(wait)
+                    try:                   # ask Google how far it got
+                        st = urllib.request.Request(session, data=b"", method="PUT",
+                                                    headers={"Content-Range": "bytes */%d" % size})
+                        urllib.request.urlopen(st, timeout=120).read()
+                    except urllib.error.HTTPError as e2:
+                        if e2.code == 308:
+                            rng = e2.headers.get("Range") or ""
+                            if "-" in rng:
+                                sent = int(rng.rsplit("-", 1)[1]) + 1
+                                fh.seek(sent)
+                                blob = fh.read(CHUNK)
+                                if not blob:
+                                    break
+                                end = sent + len(blob) - 1
+                    except Exception:
+                        pass
+            if not ok:
+                raise SystemExit("upload stuck at %d of %d bytes" % (sent, size))
+            print("   uploaded %d/%d MB" % (min(sent, size) // 1048576, size // 1048576), flush=True)
     return sent
 
 
