@@ -33,9 +33,13 @@ MIN_FILES = 2  # a one-file pack needs no zip
 
 def token():
     t = os.environ.get("ACCESS_TOKEN")
-    if t:
+    if t and t.strip():
         return t.strip()
-    return subprocess.check_output(["gcloud", "auth", "print-access-token"], text=True).strip()
+    try:
+        return subprocess.check_output(["gcloud", "auth", "print-access-token"], text=True,
+                                       stderr=subprocess.STDOUT).strip()
+    except Exception as e:
+        raise SystemExit("no Google access token: set ACCESS_TOKEN or sign gcloud in (%s)" % e)
 
 
 TOKEN = None
@@ -106,11 +110,11 @@ def download(file_id, dest):
         shutil.copyfileobj(resp, fh, 1024 * 1024)
 
 
-def resumable(meta, size, file_id=None):
+def resumable(meta, size, file_id=None, ctype="application/zip"):
     url = "%s/files%s?uploadType=resumable&fields=id,name,size,appProperties&supportsAllDrives=true" % (
         UPLOAD, "/" + file_id if file_id else "")
     _, headers = req(url, method="POST", body=meta, headers={
-        "X-Upload-Content-Type": "application/zip",
+        "X-Upload-Content-Type": ctype,
         "X-Upload-Content-Length": str(size),
     })
     loc = headers.get("Location") or headers.get("location")
@@ -119,7 +123,7 @@ def resumable(meta, size, file_id=None):
     return loc
 
 
-def put_file(session, path):
+def put_file(session, path, ctype="application/zip"):
     size = os.path.getsize(path)
     sent = 0
     with open(path, "rb") as fh:
@@ -131,7 +135,7 @@ def put_file(session, path):
             h = {
                 "Content-Length": str(len(blob)),
                 "Content-Range": "bytes %d-%d/%d" % (sent, end, size),
-                "Content-Type": "application/zip",
+                "Content-Type": ctype,
             }
             r = urllib.request.Request(session, data=blob, headers=h, method="PUT")
             try:
@@ -145,6 +149,25 @@ def put_file(session, path):
             sent = end + 1
             print("   uploaded %d/%d MB" % (sent // 1048576, size // 1048576), flush=True)
     return sent
+
+
+def put_text(name, text):
+    """Small status file in the zips folder, so a failed run can say why."""
+    data = text.encode("utf-8")
+    found, _ = req("%s/files?q=%s&fields=files(id)" % (API, q("'%s' in parents and name='%s' and trashed=false" % (ZIPS_FOLDER, name))),
+                   method="GET")
+    old = (found.get("files") or [None])[0]
+    meta = {"name": name}
+    if old:
+        session = resumable(meta, len(data), old["id"], "text/plain")
+    else:
+        meta["parents"] = [ZIPS_FOLDER]
+        session = resumable(meta, len(data), None, "text/plain")
+    # write the bytes in one PUT
+    r = urllib.request.Request(session, data=data, method="PUT",
+                               headers={"Content-Length": str(len(data)), "Content-Range": "bytes 0-%d/%d" % (len(data) - 1, len(data)), "Content-Type": "text/plain"})
+    with urllib.request.urlopen(r, timeout=120) as resp:
+        resp.read()
 
 
 def main():
@@ -227,4 +250,20 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+        try:
+            TOKEN = TOKEN or token()
+            put_text("_last-run.txt", "OK " + __import__("datetime").datetime.utcnow().isoformat() + "Z\n")
+        except Exception:
+            pass
+    except BaseException:
+        import traceback
+        tb = traceback.format_exc()
+        print(tb, flush=True)
+        try:
+            TOKEN = TOKEN or token()
+            put_text("_last-run.txt", "FAILED " + __import__("datetime").datetime.utcnow().isoformat() + "Z\n" + tb[-4000:])
+        except Exception as e:
+            print("could not write the failure note:", e, flush=True)
+        raise
