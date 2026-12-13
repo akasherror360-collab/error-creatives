@@ -28,6 +28,7 @@ STORE_FOLDER = os.environ.get("STORE_FOLDER_ID", "1z3mI8_FaXuPD4HYlQXrY9dXQDhVXf
 ZIPS_FOLDER = os.environ.get("ZIPS_FOLDER_ID", "1PkkcWUqbzGGxmecGMOAUtSLRWMjx0vYJ")
 ONLY = (os.environ.get("PACK") or "all").strip()
 DRY = os.environ.get("DRY_RUN") == "1"
+FORCE = os.environ.get("FORCE") == "1"
 CHUNK = int(os.environ.get("UPLOAD_CHUNK") or 16 * 1024 * 1024)
 MIN_FILES = 2  # a one-file pack needs no zip
 
@@ -226,7 +227,7 @@ def main():
             sig = signature(files)
             total = sum(int(f.get("size") or 0) for f in files)
             existing = find_zip(pid)
-            if existing and (existing.get("appProperties") or {}).get("sig") == sig:
+            if existing and (existing.get("appProperties") or {}).get("sig") == sig and not FORCE:
                 print("\n== %s: zip already current (%d files, %.1f GB)" % (title, len(files), total / 1e9), flush=True)
                 results.append((title, "current", "%.1f GB" % (total / 1e9)))
                 continue
@@ -256,6 +257,14 @@ def main():
             shutil.rmtree(stage, ignore_errors=True)
             zsize = os.path.getsize(zpath)
             print("   zip %.2f GB" % (zsize / 1e9), flush=True)
+            # check the archive itself before it goes anywhere near a buyer
+            names = [n for n in subprocess.check_output(["unzip", "-Z1", zpath], text=True).splitlines() if n]
+            if len(names) != len(files):
+                raise SystemExit("zip holds %d entries but the pack has %d files" % (len(names), len(files)))
+            t = subprocess.run(["unzip", "-t", "-q", zpath], capture_output=True, text=True)
+            if t.returncode != 0:
+                raise SystemExit("zip failed its integrity test: " + (t.stdout or t.stderr)[-300:])
+            print("   archive ok: %d entries, names: %s" % (len(names), ", ".join(names[:4]) + (" ..." if len(names) > 4 else "")), flush=True)
 
             meta = {"name": pid + ".zip", "appProperties": {"sig": sig, "title": title,
                                                            "files": str(len(files)),
