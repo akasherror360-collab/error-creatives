@@ -34,4 +34,15 @@ jobs:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           ZIPS_FOLDER_ID: 1PkkcWUqbzGGxmecGMOAUtSLRWMjx0vYJ
           PACK: ${{ github.event.inputs.pack || 'all' }}
-        run: python3 build-zips.py
+        run: |
+          set -o pipefail
+          python3 build-zips.py 2>&1 | tee /tmp/build.log
+      - name: Show the log on the run page
+        if: always()
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          echo "token length: ${#ACCESS_TOKEN}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -c 3500 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
