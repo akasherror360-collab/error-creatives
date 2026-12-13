@@ -1,0 +1,36 @@
+name: Build pack zips
+
+on:
+  workflow_dispatch:
+    inputs:
+      pack:
+        description: "Product id, or all"
+        default: "all"
+        required: false
+  schedule:
+    - cron: "30 20 * * *"
+
+concurrency:
+  group: build-zips
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build zips
+        env:
+          ZIPS_FOLDER_ID: 1PkkcWUqbzGGxmecGMOAUtSLRWMjx0vYJ
+          PACK: ${{ github.event.inputs.pack || 'all' }}
+        run: python3 build-zips.py
