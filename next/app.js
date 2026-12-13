@@ -126,7 +126,7 @@ setTimeout(function(){var cv=c.querySelector('.work-cat-cover');if(cv&&!c.classL
   if(!form||!go) return;
   var API="https://psd-store.akasherror360.workers.dev", CP={code:"",total:null,list:0}, CAT=null;
   var wrap=document.createElement("div");
-  wrap.innerHTML='<label>Coupon code (optional)<span style="display:flex;gap:8px;align-items:stretch"><input name="code" id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. INSTA10" style="flex:1;text-transform:uppercase"><button type="button" id="cp-apply" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--ink);border-radius:12px;padding:0 16px;font-size:13px;cursor:pointer;white-space:nowrap">Apply</button></span></label><p id="cp-msg" role="status" style="margin:0;color:var(--muted);font-size:13px"></p>';
+  wrap.innerHTML='<label>Coupon code (optional)<span style="display:flex;gap:8px;align-items:stretch"><input name="code" id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type your code" style="flex:1;text-transform:uppercase"><button type="button" id="cp-apply" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--ink);border-radius:12px;padding:0 16px;font-size:13px;cursor:pointer;white-space:nowrap">Apply</button></span></label><p id="cp-msg" role="status" style="margin:0;color:var(--muted);font-size:13px"></p>';
   var terms=form.querySelector(".terms");
   if(terms&&terms.parentNode===form) form.insertBefore(wrap,terms); else form.insertBefore(wrap,form.querySelector("#buy-msg"));
   var inp=document.getElementById("cp-code"), btn=document.getElementById("cp-apply"), note=document.getElementById("cp-msg");
