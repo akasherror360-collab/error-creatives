@@ -166,3 +166,11 @@ setTimeout(function(){var cv=c.querySelector('.work-cat-cover');if(cv&&!c.classL
     return arguments.length>1?of.call(window,u,o):of.call(window,u);
   };
 })();
+
+/* Store product previews: a visible loading state until each photo arrives */
+(function(){
+  if(!document.getElementById("pp-m")) return;
+  var st=document.createElement("style");
+  st.textContent=".pp-ph:not(:has(canvas)){background:linear-gradient(100deg,#1b1a18 30%,#2a2823 50%,#1b1a18 70%);background-size:220% 100%;animation:skm 1.4s linear infinite}";
+  document.head.appendChild(st);
+})();
