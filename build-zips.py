@@ -220,7 +220,14 @@ def main():
     try:
         for p in todo:
             pid, title = p["id"], p.get("title") or p["id"]
-            files = [f for f in list_folder(pid) if not f["name"].startswith(".")]
+            # Only what a buyer actually gets: the worker lists a pack folder's direct
+            # non-folder children, so folders (like a Fonts folder) and Google Docs
+            # editors files are skipped here too. They cannot be downloaded and they
+            # are not part of the signature, so including them breaks the build.
+            files = [f for f in list_folder(pid)
+                     if not f["name"].startswith(".")
+                     and f.get("mimeType") != "application/vnd.google-apps.folder"
+                     and not str(f.get("mimeType") or "").startswith("application/vnd.google-apps.")]
             if len(files) < MIN_FILES:
                 print("\n== %s: %d file(s), no zip needed" % (title, len(files)), flush=True)
                 results.append((title, "skipped", "single file"))
