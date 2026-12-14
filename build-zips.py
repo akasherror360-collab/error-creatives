@@ -105,8 +105,12 @@ def find_zip(product_id):
 def download(file_id, dest):
     url = "%s/files/%s?alt=media&supportsAllDrives=true" % (API, file_id)
     r = urllib.request.Request(url, headers={"Authorization": "Bearer " + TOKEN})
-    with urllib.request.urlopen(r, timeout=600) as resp, open(dest, "wb") as fh:
-        shutil.copyfileobj(resp, fh, 1024 * 1024)
+    try:
+        with urllib.request.urlopen(r, timeout=600) as resp, open(dest, "wb") as fh:
+            shutil.copyfileobj(resp, fh, 1024 * 1024)
+    except urllib.error.HTTPError as e:
+        print("download %s failed: %s %s" % (file_id, e.code, e.read().decode("utf-8", "replace")[:600]), flush=True)
+        raise
 
 
 def resumable(meta, size, file_id=None, ctype="application/zip"):
@@ -224,7 +228,8 @@ def main():
             sig = signature(files)
             total = sum(int(f.get("size") or 0) for f in files)
             existing = find_zip(pid)
-            if existing and (existing.get("appProperties") or {}).get("sig") == sig and not FORCE:
+            if (existing and (existing.get("appProperties") or {}).get("sig") == sig
+                and int(existing.get("size") or 0) > 1024 and not FORCE):
                 print("\n== %s: zip already current (%d files, %.1f GB)" % (title, len(files), total / 1e9), flush=True)
                 results.append((title, "current", "%.1f GB" % (total / 1e9)))
                 continue
