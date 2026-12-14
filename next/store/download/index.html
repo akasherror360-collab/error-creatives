@@ -213,15 +213,13 @@ OR.hidden=true;L.hidden=true;
 }else{
 SUB.textContent=longL?"Each file can be downloaded up to 5 times. This link is open until "+when+".":"Each file can be downloaded up to 5 times within 24 hours.";
 if(zready){
+OR.hidden=false;
 var zs=sz(zip.size);
 btn.textContent="Download All"+(zs?"  \u00B7  "+zs:"");
 btn.onclick=function(){btn.disabled=true;btn.textContent="Starting download";location.href=API+"/z/"+t};
 ZN.textContent=zip.name||"";ZN.hidden=false;
 }else{
-btn.disabled=true;
-btn.textContent="Download All  \u00B7  "+(zip.reason==="rebuilding"?"updating":"not ready");
-ZN.textContent=zip.reason==="rebuilding"?"The single pack is being updated. Download the files below for now.":"The single pack is not ready yet. Download the files below for now.";
-ZN.hidden=false;
+btn.hidden=true;ZN.hidden=true;OR.hidden=true;
 }
 files.forEach(function(f,i){
 var a=document.createElement("a");a.className="dl-row";a.href=API+"/d/"+t+"/"+i;
@@ -229,7 +227,7 @@ var n=document.createElement("span");n.className="dl-name";n.textContent=f.name;
 var z=document.createElement("span");z.className="dl-size";z.textContent=sz(f.size)||"Download";
 a.appendChild(n);a.appendChild(z);L.appendChild(a);
 });
-OR.hidden=false;L.hidden=false;
+L.hidden=false;
 }
 B.hidden=false;
 }).catch(function(){bad("Link <em>expired.</em>","This download link has expired or is not valid. Call +91 99440 36606 for help.")})
