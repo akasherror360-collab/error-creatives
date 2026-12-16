@@ -5,5 +5,7 @@ Disallow: /next/store/dashboard/
 Disallow: /next/store/thanks/
 Disallow: /next/store/download/
 Disallow: /next/store/product/
+Disallow: /next/select/
+Disallow: /next/select/g/
 
 Sitemap: https://errorcreatives.errorstudio.in/sitemap.xml
