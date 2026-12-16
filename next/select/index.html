@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0e0d">
+<title>Client selections | Error Creatives</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="preview-bar"><strong>Preview build</strong> &nbsp;·&nbsp; Demo photos only, no client data. Nothing here is live.</div>
+
+<header class="top">
+  <div class="nav">
+    <a class="wordmark" href="/next/">ERROR CREATIVES<span>STUDIO</span></a>
+    <nav class="links" id="navlinks"></nav>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock-in">
+    <div class="stats">
+      <span><b id="s-kept">0</b>kept</span>
+      <span><b id="s-skip">0</b>skipped</span>
+      <span><b id="s-left">0</b>left to decide</span>
+      <div class="bar"><i id="s-bar" style="width:0%"></i></div>
+    </div>
+    <div class="row">
+      <span class="note" id="note" hidden>You have kept all the photos allowed. Unpick one to swap it.</span>
+      <button class="btn primary" id="send">Send my choices</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="mtitle">Client</h2>
+        <p class="meta" id="mmeta"></p>
+      </div>
+      <button class="btn small ghost" id="mclose">Close</button>
+    </div>
+    <div class="row" style="margin-bottom:18px">
+      <a class="btn small" id="mopen">Open client link</a>
+      <button class="btn small" id="mcopy">Copy client link</button>
+      <span class="chip" id="mlink" style="margin:0"></span>
+    </div>
+    <div class="row" style="margin-bottom:18px">
+      <label class="f" for="mlimit" style="margin:0">Allowed selections</label>
+      <input class="f" id="mlimit" type="number" min="1" max="60" style="width:96px">
+      <button class="btn small" id="msave">Save limit</button>
+      <span class="note" id="msaved" hidden>Limit saved.</span>
+    </div>
+    <div class="thumbs" id="mthumbs"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ec.select.v1';
+
+  /* Demo photos are the studio's own published portfolio images. */
+  var PHOTOS = [];
+  for (var n = 21; n <= 77; n++) PHOTOS.push('/i/f' + (n < 100 ? '0' + n : n) + '.jpg');
+
+  var SEED = [
+    { slug: 'lakshmi-catalogue', name: 'Sri Lakshmi Jewellery', event: 'Catalogue selection',
+      detail: 'Nov 2026 · 24 photos', folder: 'Drive · Clients / Sri Lakshmi / Catalogue Nov',
+      limit: 12, from: 0, count: 24, sent: false, liked: [2, 5, 9, 14, 19], skipped: [6, 11, 17] },
+    { slug: 'rm-mahaveer', name: 'RM Mahaveer Jewellers', event: 'Antique earrings',
+      detail: 'Dec 2026 · 18 photos', folder: 'Drive · Clients / RM Mahaveer / Antique',
+      limit: 6, from: 24, count: 18, sent: false, liked: [], skipped: [] },
+    { slug: 'chettinad-textiles', name: 'Chettinad Textiles', event: 'Festive campaign',
+      detail: 'Dec 2026 · 12 photos', folder: 'Drive · Clients / Chettinad / Festive',
+      limit: 8, from: 42, count: 12, sent: true,
+      liked: [0, 1, 3, 4, 6, 7, 9, 11], skipped: [2, 5, 8, 10] }
+  ];
+
+  function blank() {
+    var st = { custom: [], limits: {}, picks: {} };
+    SEED.forEach(function (c) { st.picks[c.slug] = { liked: c.liked.slice(), skipped: c.skipped.slice(), sent: c.sent }; });
+    return st;
+  }
+  function load() {
+    var raw = null, st = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    try { st = raw ? JSON.parse(raw) : null; } catch (e) { st = null; }
+    if (!st || !st.picks) st = blank();
+    if (!st.custom) st.custom = [];
+    if (!st.limits) st.limits = {};
+    SEED.forEach(function (c) { if (!st.picks[c.slug]) st.picks[c.slug] = { liked: [], skipped: [], sent: false }; });
+    return st;
+  }
+  function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function all() { var st = load(); return SEED.concat(st.custom); }
+  function client(slug) { var a = all(); for (var i = 0; i < a.length; i++) if (a[i].slug === slug) return a[i]; return null; }
+  function picks(slug) { var st = load(); return st.picks[slug] || { liked: [], skipped: [], sent: false }; }
+  function limitOf(c) { var st = load(); return st.limits[c.slug] != null ? st.limits[c.slug] : c.limit; }
+  function photosOf(c) { var out = []; for (var i = 0; i < c.count; i++) out.push(PHOTOS[(c.from + i) % PHOTOS.length]); return out; }
+  function setPick(slug, index, kind) {
+    var st = load(); var p = st.picks[slug] || (st.picks[slug] = { liked: [], skipped: [], sent: false });
+    p.liked = p.liked.filter(function (x) { return x !== index; });
+    p.skipped = p.skipped.filter(function (x) { return x !== index; });
+    if (kind === 'like') p.liked.push(index);
+    if (kind === 'skip') p.skipped.push(index);
+    save(st); return p;
+  }
+  function setLimit(slug, v) { var st = load(); st.limits[slug] = v; save(st); }
+  function markSent(slug, v) { var st = load(); var p = st.picks[slug]; if (p) p.sent = !!v; save(st); }
+  function addClient(name, folder, limit, count) {
+    var st = load();
+    var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'client';
+    var base = slug, i = 2;
+    while (client(slug)) slug = base + '-' + (i++);
+    var used = SEED.concat(st.custom).reduce(function (a, c) { return a + c.count; }, 0);
+    st.custom.push({ slug: slug, name: name, event: 'New selection', detail: 'New · ' + count + ' photos',
+      folder: folder || 'Drive · folder not set', limit: limit, from: used % PHOTOS.length, count: count, sent: false });
+    st.picks[slug] = { liked: [], skipped: [], sent: false };
+    save(st); return slug;
+  }
+  function reset() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function linkFor(slug) { return location.origin + '/next/select/?c=' + encodeURIComponent(slug); }
+  function copyText(text, btn) {
+    var done = function () { var old = btn.textContent; btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = old; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Client link', text); });
+    else window.prompt('Client link', text);
+  }
+
+  var ICON_KEEP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var ICON_SKIP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var FOLDER = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5h6l2 2.5h10v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
+
+  var app = document.getElementById('app');
+  var dock = document.getElementById('dock');
+  var note = document.getElementById('note');
+  var nav = document.getElementById('navlinks');
+  var modal = document.getElementById('modal');
+  var slug = new URLSearchParams(location.search).get('c');
+
+  /* ---------- studio ---------- */
+  function studio() {
+    nav.innerHTML = '<a href="/next/store/">Store</a><a href="/next/works/">Works</a><a class="on" href="/next/select/">Selections</a>';
+    app.innerHTML =
+      '<main class="wrap">' +
+        '<p class="eyebrow">Client selections</p>' +
+        '<h1>Let the client choose.<br>You keep the limit.</h1>' +
+        '<p class="lede">Point a selection at a Drive folder, set how many photos the client may keep, and send one private link. They mark what they love and what they do not. Their picks land back here.</p>' +
+        '<div class="grid-clients" id="clients"></div>' +
+        '<section class="panel">' +
+          '<h3>Start a selection</h3>' +
+          '<p class="hint">In the live build the folder is read directly and the client gets a private link. In this preview it creates a demo gallery from the studio test photos.</p>' +
+          '<form id="newform">' +
+            '<div class="fields">' +
+              '<div><label class="f" for="cname">Client name</label><input class="f" id="cname" placeholder="e.g. Anand Jewellers" required></div>' +
+              '<div><label class="f" for="cfolder">Drive folder link</label><input class="f" id="cfolder" placeholder="https://drive.google.com/drive/folders/..."></div>' +
+              '<div><label class="f" for="ccount">Photos in folder</label><input class="f" id="ccount" type="number" min="1" max="57" value="12"></div>' +
+              '<div><label class="f" for="climit">Photos they may select</label><input class="f" id="climit" type="number" min="1" max="57" value="6" required></div>' +
+            '</div>' +
+            '<div class="row" style="margin-top:18px">' +
+              '<button class="btn primary" type="submit">Create selection link</button>' +
+              '<button class="btn ghost" type="button" id="reset">Reset demo data</button>' +
+            '</div>' +
+          '</form>' +
+        '</section>' +
+      '</main>';
+    renderClients();
+    document.getElementById('newform').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('cname').value.trim();
+      var folder = document.getElementById('cfolder').value.trim();
+      var count = Math.max(1, Math.min(57, parseInt(document.getElementById('ccount').value, 10) || 12));
+      var limit = Math.max(1, Math.min(count, parseInt(document.getElementById('climit').value, 10) || 6));
+      if (!name) return;
+      folder = folder.replace(/^https?:\/\/(www\.)?drive\.google\.com\/drive\/folders\//, 'Drive · folder ');
+      var s = addClient(name, folder, limit, count);
+      ['cname', 'cfolder'].forEach(function (id) { document.getElementById(id).value = ''; });
+      document.getElementById('ccount').value = 12;
+      document.getElementById('climit').value = 6;
+      renderClients();
+      openModal(s);
+    });
+    document.getElementById('reset').addEventListener('click', function () { reset(); renderClients(); modal.hidden = true; });
+  }
+
+  function renderClients() {
+    var box = document.getElementById('clients');
+    if (!box) return;
+    box.innerHTML = all().map(function (c) {
+      var p = picks(c.slug), limit = limitOf(c);
+      var pct = Math.min(100, Math.round(p.liked.length / limit * 100));
+      var status = p.sent ? '<span class="pill sent">Sent</span>' : '<span class="pill wait">Awaiting client</span>';
+      return '<article class="card" data-slug="' + esc(c.slug) + '">' +
+        '<div class="card-head"><div class="card-head-text"><h2>' + esc(c.name) + '</h2><p class="meta">' + esc(c.event) + ' · ' + esc(c.detail) + '</p></div>' + status + '</div>' +
+        '<span class="chip" title="' + esc(c.folder) + '">' + FOLDER + esc(c.folder) + '</span>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="counts"><span><b>' + p.liked.length + '</b> of ' + limit + ' chosen</span><span>' + p.skipped.length + ' skipped · ' + (c.count - p.liked.length - p.skipped.length) + ' undecided</span></div>' +
+        '<div class="row">' +
+          '<button class="btn small primary" data-act="view">View picks</button>' +
+          '<button class="btn small ghost" data-act="copy">Copy client link</button>' +
+          '<a class="btn small ghost" href="?c=' + encodeURIComponent(c.slug) + '">Open as client</a>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  app.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var s = btn.closest('.card').getAttribute('data-slug');
+    if (btn.getAttribute('data-act') === 'view') openModal(s);
+    else copyText(linkFor(s), btn);
+  });
+
+  var current = null;
+  function openModal(s) {
+    var c = client(s); if (!c) return;
+    current = s;
+    var p = picks(s), limit = limitOf(c);
+    document.getElementById('mtitle').textContent = c.name;
+    document.getElementById('mmeta').textContent = c.event + ' · ' + p.liked.length + ' chosen of ' + limit + ' · ' + p.skipped.length + ' skipped' + (p.sent ? ' · client sent their picks' : '');
+    document.getElementById('mopen').href = '?c=' + encodeURIComponent(s);
+    document.getElementById('mlink').textContent = '/next/select/?c=' + s;
+    document.getElementById('mlimit').value = limit;
+    document.getElementById('msaved').hidden = true;
+    document.getElementById('mthumbs').innerHTML = photosOf(c).map(function (src, i) {
+      var liked = p.liked.indexOf(i) > -1, skipped = p.skipped.indexOf(i) > -1;
+      var cls = liked ? ' liked' : (skipped ? ' skipped' : '');
+      return '<div class="tile' + cls + '"><img loading="lazy" src="' + src + '" alt=""><span class="badge">' + (liked ? 'Kept' : (skipped ? 'Skipped' : '')) + '</span></div>';
+    }).join('');
+    modal.hidden = false;
+  }
+  document.getElementById('mclose').addEventListener('click', function () { modal.hidden = true; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
+  document.getElementById('mcopy').addEventListener('click', function () { copyText(linkFor(current), this); });
+  document.getElementById('msave').addEventListener('click', function () {
+    var v = parseInt(document.getElementById('mlimit').value, 10);
+    if (!v || v < 1) return;
+    setLimit(current, v);
+    renderClients();
+    openModal(current);
+    document.getElementById('msaved').hidden = false;
+  });
+
+  /* ---------- client ---------- */
+  function gallery() {
+    var c = client(slug);
+    nav.innerHTML = '<a href="/next/select/">Studio view</a>';
+    if (!c) {
+      app.innerHTML = '<main class="wrap"><p class="eyebrow">Selection not found</p><h1>This link is not active.</h1><p class="lede">Ask the studio to send a fresh link.</p><a class="btn" href="/next/select/">Studio view</a></main>';
+      return;
+    }
+    var limit = limitOf(c), photos = photosOf(c);
+    var p = picks(slug);
+
+    if (p.sent) {
+      app.innerHTML = '<div class="gal-head"><div class="sent-view">' +
+        '<div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffa200" stroke-width="1.8"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
+        '<h1>Sent to the studio</h1>' +
+        '<p class="sub" style="margin:0 auto">Your ' + p.liked.length + ' chosen photos have gone to Error Creatives. If you want to change something, you can edit and send again.</p>' +
+        '<div class="picked-strip">' + p.liked.slice().sort(function (a, b) { return a - b; }).map(function (i) {
+          return '<img src="' + photos[i] + '" alt="Chosen photo ' + (i + 1) + '">';
+        }).join('') + '</div>' +
+        '<div class="row" style="justify-content:center"><button class="btn" id="edit">Edit my choices</button></div>' +
+        '</div></div>';
+      document.getElementById('edit').addEventListener('click', function () { markSent(slug, false); gallery(); });
+      return;
+    }
+
+    dock.hidden = false;
+    app.innerHTML =
+      '<div class="gal-head">' +
+        '<p class="eyebrow">' + esc(c.name) + '</p>' +
+        '<h1>' + (limit === 1 ? 'Choose one photo' : 'Choose up to ' + limit + ' photos') + '</h1>' +
+        '<p class="sub">Tap the tick on the photos you want to keep, and the cross on the ones you do not want. Nothing is sent until you press send at the bottom, and you can change your mind until then.</p>' +
+      '</div>' +
+      '<div class="gal"><div class="thumbs" id="thumbs">' +
+        photos.map(function (src, i) {
+          return '<figure class="tile" data-i="' + i + '">' +
+            '<img loading="lazy" src="' + src + '" alt="Photo ' + (i + 1) + '">' +
+            '<span class="badge" data-badge></span>' +
+            '<button class="pill-btn skip" data-skip="' + i + '" aria-pressed="false" aria-label="Skip photo ' + (i + 1) + '" title="Skip this photo">' + ICON_SKIP + '</button>' +
+            '<button class="pill-btn keep" data-keep="' + i + '" aria-pressed="false" aria-label="Keep photo ' + (i + 1) + '" title="Keep this photo">' + ICON_KEEP + '</button>' +
+          '</figure>';
+        }).join('') +
+      '</div></div>';
+    paint(c, limit);
+  }
+
+  function paint(c, limit) {
+    var p = picks(slug);
+    document.querySelectorAll('.tile').forEach(function (t) {
+      var i = parseInt(t.getAttribute('data-i'), 10);
+      var liked = p.liked.indexOf(i) > -1, skipped = p.skipped.indexOf(i) > -1;
+      t.classList.toggle('liked', liked);
+      t.classList.toggle('skipped', skipped);
+      t.querySelector('[data-badge]').textContent = liked ? 'Kept' : (skipped ? 'Skipped' : '');
+      var kb = t.querySelector('[data-keep]'), sb = t.querySelector('[data-skip]');
+      kb.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      sb.setAttribute('aria-pressed', skipped ? 'true' : 'false');
+      kb.disabled = !liked && p.liked.length >= limit;
+    });
+    document.getElementById('s-kept').textContent = p.liked.length;
+    document.getElementById('s-skip').textContent = p.skipped.length;
+    document.getElementById('s-left').textContent = c.count - p.liked.length - p.skipped.length;
+    document.getElementById('s-bar').style.width = Math.min(100, Math.round(p.liked.length / limit * 100)) + '%';
+    document.getElementById('send').disabled = p.liked.length === 0;
+    note.textContent = 'You have kept all ' + limit + ' photos allowed. Unpick one to swap it.';
+    note.hidden = p.liked.length < limit;
+  }
+
+  app.addEventListener('click', function (e) {
+    if (!slug) return;
+    var c = client(slug); if (!c) return;
+    var limit = limitOf(c);
+    var keep = e.target.closest('[data-keep]'), skip = e.target.closest('[data-skip]');
+    if (!keep && !skip) return;
+    var p = picks(slug);
+    if (keep) {
+      var i = parseInt(keep.getAttribute('data-keep'), 10);
+      if (p.liked.indexOf(i) > -1) setPick(slug, i, null);
+      else if (p.liked.length >= limit) { note.textContent = 'That is all ' + limit + ' photos. Unpick one to swap it.'; note.hidden = false; setTimeout(function () { paint(c, limit); }, 2200); return; }
+      else setPick(slug, i, 'like');
+    }
+    if (skip) {
+      var j = parseInt(skip.getAttribute('data-skip'), 10);
+      setPick(slug, j, p.skipped.indexOf(j) > -1 ? null : 'skip');
+    }
+    paint(c, limit);
+  });
+
+  document.getElementById('send').addEventListener('click', function () {
+    if (!slug) return;
+    markSent(slug, true);
+    dock.hidden = true;
+    gallery();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if (slug) gallery(); else studio();
+})();
+</script>
+</body>
+</html>
