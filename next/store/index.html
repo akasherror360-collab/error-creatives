@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="icon" href="/next/assets/creatives-logo-color.png"><link rel="canonical" href="https://errorcreatives.errorstudio.in/next/store/"><meta name="theme-color" content="#0a0908"><title>Store | Error Creatives</title><meta name="description" content="Layered PSD files for album designers, by Error Creatives. Preview the photos, then download after payment."><meta property="og:type" content="website"><meta property="og:site_name" content="Error Creatives"><meta property="og:title" content="PSD Store | Error Creatives"><meta property="og:description" content="Layered PSD files for album designers, by Error Creatives. Preview the photos, then download after payment."><meta property="og:url" content="https://errorcreatives.errorstudio.in/next/store/"><meta property="og:image" content="https://psd-store.akasherror360.workers.dev/api/share/store.jpg">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://errorcreatives.errorstudio.in/next/store/"><meta name="theme-color" content="#0e0e0d"><title>Store | Error Creatives</title><meta name="description" content="Layered PSD files for album designers, by Error Creatives. Preview the photos, then download after payment."><meta property="og:type" content="website"><meta property="og:site_name" content="Error Creatives"><meta property="og:title" content="PSD Store | Error Creatives"><meta property="og:description" content="Layered PSD files for album designers, by Error Creatives. Preview the photos, then download after payment."><meta property="og:url" content="https://errorcreatives.errorstudio.in/next/store/"><meta property="og:image" content="https://psd-store.akasherror360.workers.dev/api/share/store.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PSD Store | Error Creatives"><meta name="twitter:image" content="https://psd-store.akasherror360.workers.dev/api/share/store.jpg">
@@ -226,81 +226,155 @@ dialog:is(#buy-dialog,#coffee-dialog,#find-dialog){border:1px solid rgba(255,162
 header{background:#0e0e0d;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 10px 24px rgba(0,0,0,.45)}
 html{scroll-padding-top:104px}
 @media(max-width:760px){html{scroll-padding-top:86px}}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&display=swap" rel="stylesheet"><style>
-/* ===== Error Creatives store restyle (18 Dec 2026) — CSS overrides only, JS/API untouched ===== */
-:root{--bg:#0a0908;--panel:#161311;--ink:#f7f0e1;--muted:#c9bda6;--line:rgba(255,167,0,.16);--orange:#ffa700;--yellow:#ffa700;--red:#ffa700}
-html{scrollbar-color:#3a2c12 #0a0908}
-body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,167,0,.14),transparent 60%),radial-gradient(800px 420px at -10% 30%,rgba(255,167,0,.06),transparent 60%),#0a0908;color:var(--ink);font-family:"Manrope",Arial,Helvetica,sans-serif;letter-spacing:-.01em}
-body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.055;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="icon" href="/next/assets/creatives-logo-color.png">
+<style id="v2-home-design">
+:root{--bg:#0a0a0a;--bg2:#141414;--card:#1b1b1b;--line:rgba(250,242,230,.13);--ink:#faf2e6;--muted:#c8c1b4;--orange:#ffa700;--gold:#ffa700;--gold2:#ffc040;--yellow2:#ff9300;--radius:28px;--ease:cubic-bezier(.22,1,.36,1);--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg)!important;color:var(--ink)!important;font-family:Archivo,system-ui,sans-serif!important;margin:0;-webkit-font-smoothing:antialiased}
 ::selection{background:#ffa700;color:#301308}
-header{background:rgba(10,9,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,167,0,.14)}
-.brand img{height:50px;transition:transform .25s ease}
-.brand:hover img{transform:scale(1.04)}
-nav a{position:relative;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--ink);transition:color .2s ease}
-nav a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:#ffa700;border-radius:2px;transition:width .28s ease}
-nav a:hover{color:#ffa700}
-nav a:hover::after,nav a[aria-current=page]::after{width:100%}
-nav a[aria-current=page]{color:#ffa700}
-.page-hero{position:relative;overflow:hidden;padding:86px 0 44px;background:radial-gradient(900px 420px at 88% -30%,rgba(255,192,64,.34),rgba(255,167,0,.16) 42%,transparent 68%),linear-gradient(160deg,rgba(255,167,0,.10),transparent 55%)}
-.page-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-.page-hero .shell{position:relative}
-.eyebrow{color:#ffa700;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
-.eyebrow:before{background:#ffa700;box-shadow:0 0 12px rgba(255,167,0,.8)}
-.page-hero h1{font-weight:800;letter-spacing:-.045em;color:var(--ink)}
-.page-hero h1 em{color:#ffa700;font-style:italic}
+.shell,.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#ffa700;color:#301308;padding:10px 16px;border-radius:99px}
+/* header like home */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.brand{display:flex;align-items:center}.brand img{height:50px;width:auto;display:block}
+.hright{display:flex;align-items:center;gap:26px}
+nav.main{display:flex;gap:30px;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;position:relative;padding:6px 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:#ffa700;border-radius:2px;transition:width .3s var(--ease)}
+nav.main a:hover::after,nav.main a[aria-current="page"]::after{width:100%}
+nav.main a[aria-current="page"]{color:#ffa700}
+.btn,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#ffc040 0%,#ffa600 52%,#ff9300 100%);background-size:190% 100%;background-position:0% 50%;color:#301308!important;border:0;border-radius:99px;padding:15px 30px;font-family:Archivo,sans-serif;font-weight:700;font-size:15px;min-height:52px;cursor:pointer;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.34),0 6px 24px rgba(255,167,0,.24);transition:transform .28s var(--ease),background-position .4s var(--ease),box-shadow .28s}
+.btn:hover,.button:hover{transform:translateY(-2px);background-position:95% 50%;box-shadow:0 20px 44px rgba(0,0,0,.4),0 10px 32px rgba(255,167,0,.36)}
+.btn:active,.button:active{transform:scale(.98)}
+.btn.ghost{background:rgba(246,239,230,.06);color:var(--ink)!important;border:1px solid rgba(246,239,230,.28);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,167,0,.14);border-color:#ffa700;color:#ffa700!important}
+.btn svg,.button svg{width:19px;height:19px}
+.menu{display:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:10px}
+#navigation{display:none}
+/* hero like home */
+.hero{position:relative;overflow:hidden;border-radius:0 0 clamp(40px,5vw,64px) clamp(40px,5vw,64px);background:radial-gradient(56% 72% at 94% -8%,rgba(255,192,64,.55),transparent 58%),radial-gradient(48% 64% at -4% -10%,rgba(255,167,0,.38),transparent 62%),radial-gradient(70% 90% at 50% 115%,rgba(255,167,0,.16),transparent 60%),linear-gradient(128deg,#201503 0%,#170f03 34%,#0e0e0c 64%,#080808 100%)}
+.hero-glow{position:absolute;top:-18%;left:12%;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:rgba(255,167,0,.34);filter:blur(120px);pointer-events:none}
+.grain{position:absolute;inset:0;background-image:var(--noise);opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+.hero-in{position:relative;z-index:2;padding-block:clamp(44px,6vw,80px) clamp(40px,5vw,60px)}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(12,12,12,.55);border:1px solid rgba(255,167,0,.5);color:#ffa700;border-radius:99px;padding:9px 17px;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 26px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#ffa700;box-shadow:0 0 12px #ffa700}
+.hero h1{font-size:clamp(56px,8.6vw,116px);line-height:.94;letter-spacing:-.04em;font-weight:800;margin:0;text-shadow:0 2px 28px rgba(0,0,0,.5);text-wrap:balance}
+.hero h1 .serif{color:#ffa700}
+.hero-line{color:rgba(255,248,238,.94);font-size:clamp(16px,2vw,19px);line-height:1.6;max-width:520px;margin:24px 0 34px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+/* store section */
+.store-sec{padding:clamp(44px,6vw,72px) 0 20px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.eyebrow{color:#ffa700;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffa700;box-shadow:0 0 10px #ffa700}
+.sec-head h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.04em;line-height:1.02;font-weight:800;margin:0}
+.sec-head h2 .serif{color:#ffa700}
 .store-note{color:var(--muted)}
-.linkbtn{color:#ffa700;font-weight:700;transition:color .2s ease,text-shadow .2s ease}
-.linkbtn:hover{color:#ffc040;text-shadow:0 0 18px rgba(255,167,0,.45)}
-.store-grid{gap:26px}
-.psd-card{position:relative;border:1px solid rgba(255,167,0,.14);border-radius:22px;background:linear-gradient(165deg,#1a1611,#100d0a 65%);box-shadow:0 18px 44px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
-.psd-card:hover{transform:translateY(-8px);border-color:rgba(255,167,0,.55);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,167,0,.25),0 18px 44px rgba(255,167,0,.14)}
-.psd-cover{overflow:hidden;border-radius:22px 22px 0 0}
-.psd-cover img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.psd-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.psd-card:hover{transform:translateY(-6px);border-color:rgba(255,167,0,.55);box-shadow:0 26px 54px rgba(0,0,0,.5),0 12px 36px rgba(255,167,0,.18)}
+.psd-cover{aspect-ratio:4/5;overflow:hidden;background:#111}
+.psd-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
 .psd-card:hover .psd-cover img{transform:scale(1.06)}
-.psd-info{padding:20px 20px 22px}
-.psd-name{font-weight:800;letter-spacing:-.02em}
-.psd-name a{transition:color .2s ease}
-.psd-card:hover .psd-name a{color:#ffc040}
-.psd-price{color:#ffa700;font-weight:900;font-size:22px}
-.psd-type{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-.psd-share{background:rgba(10,9,8,.72);border:1px solid rgba(255,167,0,.3);color:#ffa700;backdrop-filter:blur(6px);transition:transform .25s ease,background .25s ease,color .25s ease}
-.psd-share:hover{background:#ffa700;color:#301308;transform:scale(1.1)}
-.button,.psd-buy{border-radius:999px;background:linear-gradient(135deg,#ffc040 0%,#ffa600 52%,#ff9300 100%);border:0;color:#301308;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 26px rgba(255,167,0,.30),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
-.button:hover,.psd-buy:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 18px 38px rgba(255,167,0,.42),inset 0 1px 0 rgba(255,255,255,.45)}
-.button:active,.psd-buy:active{transform:translateY(0) scale(.98)}
-.button:focus-visible,.psd-buy:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #ffa700;outline-offset:3px}
-.button:disabled{opacity:.55;transform:none;box-shadow:none}
-.coffee{border:1px solid rgba(255,167,0,.28);border-radius:26px;background:radial-gradient(600px 260px at 90% 0%,rgba(255,167,0,.20),transparent 60%),linear-gradient(160deg,#1d1710,#0f0c09 65%);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 44px rgba(255,167,0,.08)}
-.coffee h2{font-weight:900;letter-spacing:-.03em}
-.coffee p{color:var(--muted)}
-footer.shell{border-top:1px solid rgba(255,167,0,.14)}
-.foot img{height:46px}
-.foot-links a{font-weight:700;transition:color .2s ease}
+.psd-info{padding:20px 22px 22px}
+.psd-name{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0 0 14px;line-height:1.3}
+.psd-name a{color:var(--ink);text-decoration:none}.psd-name a:hover{color:#ffa700}
+.psd-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.psd-price{color:#ffa700;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.psd-type{color:var(--muted);font-size:13px}
+.psd-buy,.psd-store{min-height:48px;padding:12px 26px}
+.psd-share{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,242,230,.25);background:rgba(10,10,10,.72);backdrop-filter:blur(8px);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s var(--ease);z-index:2}
+.psd-share:hover{background:#ffa700;color:#301308;transform:translateY(-2px)}
+.psd-skel .psd-cover{background:linear-gradient(110deg,#161616 30%,#222 50%,#161616 70%);background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.sk{height:16px;border-radius:8px;background:#242424;margin-bottom:10px}.sk1{width:75%}.sk2{width:45%}
+/* coffee = collab band like home */
+.coffee{position:relative;overflow:hidden;margin:clamp(48px,7vw,80px) 0;border-radius:clamp(32px,4vw,48px);padding:clamp(36px,5vw,60px);background:radial-gradient(60% 90% at 100% 0%,rgba(255,192,64,.4),transparent 60%),linear-gradient(128deg,#201503,#0e0e0c 70%);border:1px solid rgba(255,167,0,.25);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.coffee::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.15;mix-blend-mode:overlay;pointer-events:none}
+.coffee h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.04em;line-height:1.02;font-weight:800;margin:0 0 12px;position:relative;z-index:1}
+.coffee p{color:rgba(255,248,238,.85);margin:0;max-width:440px;line-height:1.6;position:relative;z-index:1}
+.coffee .button{position:relative;z-index:1}
+/* footer like home */
+footer{border-top:1px solid rgba(255,255,255,.06);padding:44px 0 36px;margin-top:10px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot img{height:46px;width:auto;display:block}
+.foot-links{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.foot-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px;transition:color .25s}
 .foot-links a:hover{color:#ffa700}
-.foot-bottom{color:var(--muted)}
-dialog:is(#buy-dialog,#coffee-dialog,#find-dialog),#pv-dialog{background:linear-gradient(165deg,#1c1712,#100d0a);color:var(--ink);border:1px solid rgba(255,167,0,.3);border-radius:24px;box-shadow:0 34px 90px rgba(0,0,0,.7),0 0 50px rgba(255,167,0,.10)}
-:is(#buy-dialog,#coffee-dialog,#find-dialog)::backdrop,#pv-dialog::backdrop,#pv-lb::backdrop{background:rgba(5,4,3,.78);backdrop-filter:blur(6px)}
-:is(#buy-dialog,#coffee-dialog,#find-dialog) h2{font-weight:900;letter-spacing:-.03em}
-:is(#buy-dialog,#coffee-dialog,#find-dialog) input{background:#0d0b09;border:1px solid rgba(255,167,0,.25);border-radius:14px;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
-:is(#buy-dialog,#coffee-dialog,#find-dialog) input:focus{border-color:#ffa700;box-shadow:0 0 0 3px rgba(255,167,0,.22);outline:none}
-.amt{border:1px solid rgba(255,167,0,.35);border-radius:999px;background:transparent;color:var(--ink);font-weight:800;transition:all .2s ease}
-.amt:hover{border-color:#ffa700;color:#ffc040;transform:translateY(-2px)}
-.amt[aria-pressed=true]{background:linear-gradient(135deg,#ffc040,#ffa600 55%,#ff9300);color:#301308;border-color:transparent}
-.close-dialog{color:#ffa700;transition:transform .25s ease,background .25s ease}
-.close-dialog:hover{transform:rotate(90deg) scale(1.08)}
-#find-list .button{border-radius:999px}
-.pv-arrow,.nav-arrow{background:rgba(10,9,8,.8);border:1px solid rgba(255,167,0,.4);color:#ffa700;transition:all .22s ease}
-.pv-arrow:hover,.nav-arrow:hover{background:#ffa700;color:#301308;transform:scale(1.08)}
-.pv-thumbs button.on{outline:2px solid #ffa700}
-.psd-skel .psd-cover,.psd-skel .sk{background:linear-gradient(100deg,#171310 40%,#241c12 50%,#171310 60%)}
-/* Spark Trail cursor (desktop fine-pointer only, added by script) */
-.ec-cursor-dot{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#ffa700;box-shadow:0 0 18px 4px rgba(255,167,0,.75);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .18s ease,height .18s ease,background .18s ease,box-shadow .18s ease;mix-blend-mode:normal}
-.ec-cursor-dot.ec-invert{width:44px;height:44px;background:#fff;box-shadow:none;mix-blend-mode:difference}
-.ec-spark{position:fixed;border-radius:50%;background:#ffa700;pointer-events:none;z-index:99998;transform:translate(-50%,-50%)}
-html.ec-cursor-on,html.ec-cursor-on a,html.ec-cursor-on button{cursor:none}
-html.ec-cursor-on input,html.ec-cursor-on textarea,html.ec-cursor-on select{cursor:text}
-@media (prefers-reduced-motion:reduce){.psd-card,.psd-cover img,.button,.psd-buy,nav a::after{transition:none}.psd-card:hover,.button:hover,.psd-buy:hover{transform:none}.psd-card:hover .psd-cover img{transform:none}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="nav"><nav class="nav-l" aria-label="Primary"><a href="https://errorcreatives.errorstudio.in/">Home</a><a href="https://errorcreatives.errorstudio.in/#works">Works</a><a href="/next/store/" aria-current="page">Store</a></nav><a class="brand" href="https://errorcreatives.errorstudio.in/" aria-label="Error Creatives home"><img src="/next/assets/creatives-logo-white.png" alt="Error Creatives" width="531" height="231"></a><nav class="nav-r" aria-label="Secondary"><a href="/next/contact/">Contact Us</a></nav><button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="navigation" aria-label="Main"><a href="https://errorcreatives.errorstudio.in/">Home</a><a href="https://errorcreatives.errorstudio.in/#works">Works</a><a href="/next/store/" aria-current="page">Store</a><a href="/next/contact/">Contact Us</a></nav></div></header><main id="main" tabindex="-1"><section class="page-hero"><div class="shell"><div class="eyebrow">Store</div><h1>PSD files, <em>ready to edit.</em></h1></div></section><section class="section" style="padding-top:30px"><div class="shell"><p class="store-note" id="store-note" hidden></p><div class="paid-row"><button type="button" class="linkbtn" id="find-open">Already paid? Get my files</button></div><div class="store-grid" id="store-grid"><article class="psd-card psd-skel" aria-hidden="true"><div class="psd-cover"></div><div class="psd-info"><div class="sk sk1"></div><div class="sk sk2"></div></div></article></div><section class="coffee" aria-labelledby="coffee-h"><div><h2 id="coffee-h">Like what we make?</h2><p>Buy us a coffee. Pick any amount. It helps us keep making free PSD files.</p></div><button type="button" class="button" id="coffee-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1 1 2M12 3.5c0 1 1 1 1 2"/></svg>Buy me a coffee</button></section></div></section></main><footer class="shell"><div class="foot"><a href="https://errorcreatives.errorstudio.in/" aria-label="Error Creatives home"><img src="/next/assets/creatives-logo-color.png" alt="Error Creatives" width="531" height="231"></a><div class="foot-links"><a href="https://errorcreatives.errorstudio.in/">Home</a><a href="https://errorcreatives.errorstudio.in/#works">Works</a><a href="/next/store/">Store</a><a href="/next/contact/">Contact Us</a><a href="tel:+919944036606">+91 99440 36606</a><a href="https://www.instagram.com/errorstudio.official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="foot-ig"><svg class="ico ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a></div></div><div class="foot-bottom"><span>Error Creatives, Cuddalore</span><span>From the Error Studio family</span></div></footer><dialog id="coffee-dialog" aria-labelledby="coffee-title"><button type="button" class="close-dialog" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><h2 id="coffee-title" tabindex="-1" autofocus>Buy me a coffee</h2><p style="margin:0 0 14px;color:var(--muted)">Thank you. Pick an amount or type your own.</p><form id="coffee-form" novalidate><div class="amt-row" role="group" aria-label="Amount"><button type="button" class="amt" data-a="50" aria-pressed="false">₹ 50</button><button type="button" class="amt" data-a="100" aria-pressed="true">₹ 100</button><button type="button" class="amt" data-a="200" aria-pressed="false">₹ 200</button><button type="button" class="amt" data-a="500" aria-pressed="false">₹ 500</button></div><label>Or type an amount in ₹ (10 or more)<input name="amount" type="number" inputmode="numeric" min="10" max="50000" step="1" value="100"></label><label>Name (optional)<input name="name" autocomplete="name"></label><label>Phone (10 digits, needed for the payment)<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><p id="coffee-msg" role="alert"></p><button type="submit" class="button" id="coffee-go">Pay ₹ 100</button></form></dialog><dialog id="find-dialog" aria-labelledby="find-title"><button type="button" class="close-dialog" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><h2 id="find-title" tabindex="-1">Get my files</h2><p class="sub" id="find-sub">Paid already? Enter the phone and the email (or order id) you used when you paid. No second payment.</p><ul id="find-list"></ul><form id="find-form" novalidate><label>Phone (10 digits)<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required></label><label>Email or order id<input name="q" autocomplete="email" required></label><p class="hint">Use the same email or phone from checkout.</p><p id="find-msg" role="alert"></p><button type="submit" class="button" id="find-go">Find my files</button></form></dialog><dialog id="buy-dialog" aria-labelledby="buy-title"><button type="button" class="close-dialog" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><h2 id="buy-title" tabindex="-1" autofocus>Buy</h2><p id="buy-sub" style="margin:0 0 14px;color:var(--muted)"></p><form id="buy-form" novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Email (your download link is shown on screen)<input name="email" type="email" autocomplete="email" required></label><label>Phone (10 digits)<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required></label><div class="terms"><strong>Licence.</strong> One purchase is for one buyer. You may edit and use the file yourself. You may not resell, share or give away the PSD file.<br><strong>Refunds.</strong> This is a digital file, so there is no refund once it is delivered. If the download fails or the file is damaged, call +91 99440 36606 and we will replace it or refund you.</div><p id="buy-msg" role="alert"></p><button type="submit" class="button" id="buy-go">Pay</button></form></dialog>
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.06)}
+/* dialogs */
+dialog{background:#161513;color:var(--ink);border:1px solid rgba(255,167,0,.3);border-radius:28px;padding:32px;max-width:min(480px,92vw);width:100%;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,5,5,.72);backdrop-filter:blur(6px)}
+dialog h2{font-size:30px;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+dialog label{display:block;font-weight:600;font-size:14px;margin:16px 0 0}
+dialog input{width:100%;margin-top:8px;background:#0f0e0d;border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:14px 16px;font-family:Archivo,sans-serif;font-size:16px;outline:none;transition:border-color .25s,box-shadow .25s}
+dialog input:focus{border-color:#ffa700;box-shadow:0 0 0 3px rgba(255,167,0,.22)}
+dialog .button{width:100%;margin-top:24px}
+.close-dialog{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(246,239,230,.06);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
+.close-dialog:hover{background:#ffa700;color:#301308}
+.amt-row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.amt{flex:1;min-height:50px;border-radius:99px;border:1px solid var(--line);background:rgba(246,239,230,.05);color:var(--ink);font-family:Archivo,sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:.25s}
+.amt:hover{border-color:#ffa700;color:#ffa700}
+.amt[aria-pressed="true"]{background:linear-gradient(135deg,#ffc040,#ffa600 52%,#ff9300);color:#301308;border-color:transparent}
+.terms{color:var(--muted);font-size:13px;line-height:1.65;margin-top:18px;background:rgba(246,239,230,.04);border:1px solid var(--line);border-radius:18px;padding:16px}
+#buy-msg,#find-msg,#coffee-msg{color:#ffc040;min-height:20px;font-size:14px}
+#find-list{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+#find-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#121211;font-size:14px}
+.linkbtn{background:none;border:0;color:#ffa700;font-family:Archivo,sans-serif;font-weight:600;cursor:pointer}
+/* spark trail cursor */
+@media (hover:hover) and (pointer:fine){
+ body.cursor-on,body.cursor-on a,body.cursor-on button{cursor:none}
+ body.cursor-on input,body.cursor-on textarea{cursor:text}
+ .spark-dot{position:fixed;z-index:9999;width:14px;height:14px;border-radius:50%;background:#ffa700;box-shadow:0 0 18px 4px rgba(255,167,0,.75);pointer-events:none;transform:translate(-50%,-50%);transition:width .18s,height .18s,background .18s}
+ .spark-dot.invert{width:44px;height:44px;background:#fff;mix-blend-mode:difference;box-shadow:none}
+ .spark{position:fixed;z-index:9998;border-radius:50%;background:rgba(255,167,0,.8);pointer-events:none;transform:translate(-50%,-50%)}
+}
+@media (max-width:860px){
+ nav.main,.hright .btn{display:none}
+ .menu{display:block}
+ #navigation{display:none;flex-direction:column;gap:4px;padding:14px clamp(20px,5vw,40px) 20px;background:rgba(10,10,10,.96)}
+ #navigation.open{display:flex}
+ #navigation a{color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+ #navigation a[aria-current="page"]{color:#ffa700}
+ .brand img{height:42px}.hbar{min-height:70px}
+ .hero h1{font-size:57px}
+ .store-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+ .psd-info{padding:16px}.psd-name{font-size:16px}.psd-price{font-size:19px}
+ .coffee{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap hbar">
+<a class="brand" href="https://errorcreatives.errorstudio.in/" aria-label="Error Creatives home"><img src="/next/assets/creatives-logo-white.png" alt="Error Creatives" width="531" height="231"></a>
+<div class="hright">
+<nav class="main" aria-label="Primary"><a href="https://errorcreatives.errorstudio.in/">Home</a><a href="https://errorcreatives.errorstudio.in/#works">Works</a><a href="/next/store/" aria-current="page">Store</a><a href="/next/contact/">Contact</a></nav>
+<a class="btn" href="/next/contact/">Get in touch</a>
+<button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div>
+<nav id="navigation" aria-label="Main"><a href="https://errorcreatives.errorstudio.in/">Home</a><a href="https://errorcreatives.errorstudio.in/#works">Works</a><a href="/next/store/" aria-current="page">Store</a><a href="/next/contact/">Contact</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div class="wrap hero-in">
+<p class="badge"><i aria-hidden="true"></i>PSD Store</p>
+<h1>PSD files,<br><span class="serif">ready to edit.</span></h1>
+<p class="hero-line">Layered PSD files for album designers — preview, pay, download.</p>
+<div class="hero-cta"><a class="btn" href="#packs">Browse packs</a><button type="button" class="btn ghost" id="find-open">Already paid? Get my files</button></div>
+</div></section>
+<section class="store-sec" id="packs"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Store</p><h2>All <span class="serif">packs</span></h2></div></div>
+<p class="store-note" id="store-note" hidden></p>
+<div class="store-grid" id="store-grid"><article class="psd-card psd-skel" aria-hidden="true"><div class="psd-cover"></div><div class="psd-info"><div class="sk sk1"></div><div class="sk sk2"></div></div></article></div>
+<section class="coffee" aria-labelledby="coffee-h"><div><h2 id="coffee-h">Like what<br>we make?</h2><p>Buy us a coffee. It helps us keep making free PSD files.</p></div><button type="button" class="button" id="coffee-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1 1 2M12 3.5c0 1 1 1 1 2"/></svg>Buy me a coffee</button></section>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><a href="https://errorcreatives.errorstudio.in/" aria-label="Error Creatives home"><img src="/next/assets/creatives-logo-color.png" alt="Error Creatives" width="531" height="231"></a>
+<div class="foot-links"><a href="https://errorcreatives.errorstudio.in/">Home</a><a href="https://errorcreatives.errorstudio.in/#works">Works</a><a href="/next/store/">Store</a><a href="/next/contact/">Contact</a><a href="tel:+919944036606">+91 99440 36606</a><a href="https://www.instagram.com/errorstudio.official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a></div></div>
+<div class="foot-bottom"><span>Error Creatives, Cuddalore</span><span>From the Error Studio family</span></div></div></footer>
+<dialog id="coffee-dialog" aria-labelledby="coffee-title"><button type="button" class="close-dialog" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><h2 id="coffee-title" tabindex="-1" autofocus>Buy me a coffee</h2><p style="margin:0 0 14px;color:var(--muted)">Thank you. Pick an amount or type your own.</p><form id="coffee-form" novalidate><div class="amt-row" role="group" aria-label="Amount"><button type="button" class="amt" data-a="50" aria-pressed="false">₹ 50</button><button type="button" class="amt" data-a="100" aria-pressed="true">₹ 100</button><button type="button" class="amt" data-a="200" aria-pressed="false">₹ 200</button><button type="button" class="amt" data-a="500" aria-pressed="false">₹ 500</button></div><label>Or type an amount in ₹ (10 or more)<input name="amount" type="number" inputmode="numeric" min="10" max="50000" step="1" value="100"></label><label>Name (optional)<input name="name" autocomplete="name"></label><label>Phone (10 digits, needed for the payment)<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><p id="coffee-msg" role="alert"></p><button type="submit" class="button" id="coffee-go">Pay ₹ 100</button></form></dialog><dialog id="find-dialog" aria-labelledby="find-title"><button type="button" class="close-dialog" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><h2 id="find-title" tabindex="-1">Get my files</h2><p class="sub" id="find-sub">Paid already? Enter the phone and the email (or order id) you used when you paid. No second payment.</p><ul id="find-list"></ul><form id="find-form" novalidate><label>Phone (10 digits)<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required></label><label>Email or order id<input name="q" autocomplete="email" required></label><p class="hint">Use the same email or phone from checkout.</p><p id="find-msg" role="alert"></p><button type="submit" class="button" id="find-go">Find my files</button></form></dialog><dialog id="buy-dialog" aria-labelledby="buy-title"><button type="button" class="close-dialog" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><h2 id="buy-title" tabindex="-1" autofocus>Buy</h2><p id="buy-sub" style="margin:0 0 14px;color:var(--muted)"></p><form id="buy-form" novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Email (your download link is shown on screen)<input name="email" type="email" autocomplete="email" required></label><label>Phone (10 digits)<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required></label><div class="terms"><strong>Licence.</strong> One purchase is for one buyer. You may edit and use the file yourself. You may not resell, share or give away the PSD file.<br><strong>Refunds.</strong> This is a digital file, so there is no refund once it is delivered. If the download fails or the file is damaged, call +91 99440 36606 and we will replace it or refund you.</div><p id="buy-msg" role="alert"></p><button type="submit" class="button" id="buy-go">Pay</button></form></dialog>
 <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <script>(function(){
 var API="https://psd-store.akasherror360.workers.dev";
@@ -335,34 +409,15 @@ fm.addEventListener("submit",function(e){e.preventDefault();var v=Number(am.valu
 if(!(Number.isInteger(v)&&v>=10&&v<=50000)){ms.textContent="Amount must be a whole number from 10 to 50000.";return}if(!/^\d{10}$/.test(ph)){ms.textContent="Phone must be 10 digits.";return}if(em&&!/^\S+@\S+\.\S+$/.test(em)){ms.textContent="Email looks wrong.";return}
 ms.textContent="";go.disabled=true;go.textContent="Please wait";
 fetch(API+"/api/support",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({amount:v,name:fm.elements.name.value.trim(),phone:ph,email:em})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(function(j){var cf=Cashfree({mode:j.mode==="production"?"production":"sandbox"});cf.checkout({paymentSessionId:j.payment_session_id,redirectTarget:"_self"})}).catch(function(){ms.textContent="Could not start the payment. Please try again.";go.disabled=false;sync()})})})();
-</script>
-<script>
-/* Spark Trail cursor — desktop fine-pointer only; touch/reduced-motion keep native cursor */
-(function(){
-  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var dot=document.createElement('div');dot.className='ec-cursor-dot';dot.setAttribute('aria-hidden','true');
-  document.body.appendChild(dot);document.documentElement.classList.add('ec-cursor-on');
-  var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,last=0;
-  addEventListener('pointermove',function(e){
-    tx=e.clientX;ty=e.clientY;
-    var now=performance.now();
-    if(now-last>34){last=now;
-      var sp=document.createElement('div');sp.className='ec-spark';sp.setAttribute('aria-hidden','true');
-      var sz=3+Math.random()*5;sp.style.width=sz+'px';sp.style.height=sz+'px';
-      sp.style.left=tx+'px';sp.style.top=ty+'px';sp.style.opacity='.85';
-      document.body.appendChild(sp);
-      sp.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.85},{transform:'translate(-50%,-140%) scale(.1)',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=function(){sp.remove()};
-    }
-    var t=e.target;
-    var interactive=t.closest&&t.closest('a,button,.psd-card,input,select,textarea,label,summary,[role="button"]');
-    var textField=t.closest&&t.closest('input,textarea,select');
-    dot.classList.toggle('ec-invert',!!interactive&&!textField);
-    dot.style.opacity=textField?'0':'1';
-  },{passive:true});
-  (function loop(){x+=(tx-x)*.35;y+=(ty-y)*.35;dot.style.left=x+'px';dot.style.top=y+'px';requestAnimationFrame(loop)})();
-  document.addEventListener('mouseleave',function(){dot.style.opacity='0'});
-  document.addEventListener('mouseenter',function(){dot.style.opacity='1'});
-})();
+</script><script>
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.body.classList.add('cursor-on');var dot=document.createElement('div');dot.className='spark-dot';document.body.appendChild(dot);
+var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,last=0;
+addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;
+ var t=e.target.closest('a,button,input,.psd-card');dot.classList.toggle('invert',!!t);
+ var now=performance.now();if(now-last>34){last=now;var s=document.createElement('div');s.className='spark';var sz=4+Math.random()*5;
+ s.style.width=s.style.height=sz+'px';s.style.left=tx+'px';s.style.top=ty+'px';document.body.appendChild(s);
+ s.animate([{opacity:.85,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-140%) scale(.2)'}],{duration:520,easing:'ease-out'}).onfinish=function(){s.remove()};}},{passive:true});
+(function loop(){x+=(tx-x)*.35;y+=(ty-y)*.35;dot.style.left=x+'px';dot.style.top=y+'px';requestAnimationFrame(loop)})();})();
 </script>
 </body></html>
