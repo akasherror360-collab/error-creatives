@@ -24,7 +24,9 @@ li{margin:6px 0}
 a{color:var(--amber)}
 .consent-box{background:linear-gradient(180deg,#1b1b1a,#161615);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 30px}
 .consent-box h3{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.consent-line{font-size:14.5px;color:var(--ink);margin:0}
+.consent-line{font-size:14.5px;color:var(--ink);margin:0 0 10px}
+.consent-line:last-child{margin-bottom:0}
+.todo{border-left:3px solid var(--amber);padding:10px 14px;background:#1b1b1a;border-radius:10px;font-size:14px}
 .contact{border-top:1px solid var(--line);margin-top:36px;padding-top:20px}
 </style>
 </head>
@@ -36,8 +38,11 @@ a{color:var(--amber)}
   <p class="updated">Last updated 17 December 2026</p>
 
   <div class="consent-box">
-    <h3>Consent line for the forms</h3>
-    <p class="consent-line" id="consent">We use these details only to reply to you. Read how we handle them in our <a href="/next/privacy/">privacy policy</a>.</p>
+    <h3>Consent line for each form</h3>
+    <p class="consent-line"><strong>Contact form:</strong> We use your name and brief to reply to your enquiry. Read how we handle them in our <a href="/next/privacy/">privacy policy</a>.</p>
+    <p class="consent-line"><strong>Store checkout:</strong> We use your name, email and phone to take the payment, send your files and answer any question about the order. Read how we handle them in our <a href="/next/privacy/">privacy policy</a>.</p>
+    <p class="consent-line"><strong>Contribution form:</strong> We use your name, email and phone to reply to you about your contribution. Read how we handle them in our <a href="/next/privacy/">privacy policy</a>.</p>
+    <p class="consent-line"><strong>Order lookup:</strong> We use the details you enter to find your order and re-send your files. Read how we handle them in our <a href="/next/privacy/">privacy policy</a>.</p>
   </div>
 
   <p>This policy covers this website, errorcreatives.errorstudio.in, which is the design work and PSD store site of Error Studio. It says what we collect here, why, who sees it, and how to ask us to remove it.</p>
@@ -66,7 +71,8 @@ a{color:var(--amber)}
   <p>We do not sell your details and we do not pass them to anyone else for advertising.</p>
 
   <h2>How long we keep it</h2>
-  <p>We keep an enquiry for as long as it is being worked on, and an order for as long as we need it for the order, the download link and our own accounts. After that it is deleted. If you want your details removed sooner, ask us and we will do it unless we are required to keep a record of a payment.</p>
+  <p>Your details stay with us while we are working on your enquiry or order. Write to us at any time and we will tell you what we hold and remove what we can.</p>
+  <p class="todo"><strong>To confirm before this goes live:</strong> how long enquiries and orders are actually kept. This is the studio's own practice and is not written into the policy yet.</p>
 
   <h2>Your choices</h2>
   <p>Write to us and we will tell you what we hold about you, correct it, or delete it. Use the same email or phone number below.</p>
